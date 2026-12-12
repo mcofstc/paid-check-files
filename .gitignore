@@ -1,0 +1,9 @@
+# Real client data must never go to GitHub
+real-data/
+
+# Usual junk
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db

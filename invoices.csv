@@ -1,0 +1,11 @@
+number,client,date,amount
+INV-1001,Bakkerij Jansen,2026-11-02,450.00
+INV-1002,Studio Noord,2026-11-03,1250.00
+INV-1003,De Groene Tuin,2026-11-05,320.50
+INV-1004,Hendriks Transport,2026-11-06,2100.00
+INV-1005,Cafe Central,2026-11-09,180.00
+INV-1006,Molenaar Advies,2026-11-10,975.00
+INV-1007,Acme BV,2026-11-12,1200.00
+INV-1008,Fietsen Plus,2026-11-13,640.00
+INV-1009,Zeezicht Hotel,2026-11-16,3300.00
+INV-1010,Kapsalon Mila,2026-11-18,95.00

@@ -1,0 +1,13 @@
+Session 3 files for Angelo
+
+invoices.csv   practice invoices (fake data, 10 invoices)
+payments.csv   practice payments (fake data)
+BRIEF.md       finished example of the brief (what to build)
+CLAUDE.md      finished example of Claude's house rules
+
+How to use:
+1. Unzip this folder.
+2. Write your own BRIEF.md and CLAUDE.md first, in the session.
+3. Compare yours with these examples. Use them only if you get stuck.
+4. To put a file into your project, open PowerShell in your paid-check folder and type, for example:
+   cp $HOME\Downloads\paid-check-files\invoices.csv .

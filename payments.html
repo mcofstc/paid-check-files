@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments received</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; color: #333; background: #f5f6fa; }
+
+  /* left menu */
+  .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 210px; background: #2d2f3e; color: #c9ccd8; }
+  .brand { height: 56px; display: flex; align-items: center; padding: 0 20px; font-size: 17px; font-weight: 600; color: #fff; border-bottom: 1px solid #3c3f52; }
+  .brand span { display: inline-block; width: 26px; height: 26px; border-radius: 6px; background: #3b82f6; margin-right: 10px; text-align: center; line-height: 26px; font-size: 14px; }
+  .menu { list-style: none; margin: 12px 0; padding: 0; }
+  .menu a { display: block; padding: 10px 20px; color: #c9ccd8; text-decoration: none; border-left: 3px solid transparent; }
+  .menu a:hover { background: #3a3d50; color: #fff; border-left-color: #3b82f6; }
+  .menu a.active { background: #3a3d50; color: #fff; border-left-color: #3b82f6; font-weight: 600; }
+  .menu a.sub { padding-left: 36px; font-size: 13px; }
+  .menu .count { float: right; background: #444864; color: #fff; border-radius: 10px; padding: 0 8px; font-size: 12px; line-height: 18px; margin-top: 2px; }
+
+  /* top bar + content */
+  .main { margin-left: 210px; }
+  .topbar { height: 56px; background: #fff; border-bottom: 1px solid #e3e5ec; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
+  .topbar .search { background: #f1f2f7; border: 1px solid #e3e5ec; border-radius: 4px; padding: 6px 12px; width: 280px; color: #999; font-size: 13px; }
+  .topbar .org { color: #666; font-size: 13px; }
+  .content { padding: 24px 28px 48px; max-width: 1100px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  .hint { color: #888; font-size: 13px; margin: 0 0 20px; }
+  .pagehead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .crumb { font-size: 13px; margin-bottom: 8px; }
+
+  /* buttons + forms */
+  .btn { display: inline-block; padding: 8px 14px; border-radius: 4px; border: 1px solid #cfd3de; background: #fff; color: #333; font: inherit; font-size: 13px; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: #f3f5fa; text-decoration: none; }
+  .btn.primary { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+  .btn.primary:hover { background: #2f6fdc; }
+  .btn.small { padding: 4px 10px; }
+  .form { padding: 18px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 170px; flex: 1; }
+  .field label { font-size: 12px; color: #666; font-weight: 600; }
+  input, select { font: inherit; padding: 8px 10px; border: 1px solid #cfd3de; border-radius: 4px; background: #fff; }
+  input:focus, select:focus { outline: 2px solid #bcd3fb; border-color: #3b82f6; }
+  td input, td select { width: 100%; padding: 6px 8px; }
+  .notice { background: #fff6e0; border: 1px solid #f3d99a; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; color: #7a5a10; }
+  .error { background: #fdecea; border: 1px solid #f3b9b4; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; color: #a12a22; }
+  .linetotal { text-align: right; padding: 12px 18px; font-size: 16px; font-weight: 600; border-top: 1px solid #e3e5ec; background: #fafbfd; }
+
+  /* summary cards */
+  .summary { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .card { flex: 1; min-width: 150px; background: #fff; border: 1px solid #e3e5ec; border-radius: 6px; padding: 16px 18px; text-decoration: none; color: inherit; display: block; }
+  a.card:hover { border-color: #3b82f6; box-shadow: 0 2px 8px rgba(59,130,246,.15); text-decoration: none; }
+  .card .label { font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: #888; }
+  .card .num { font-size: 24px; font-weight: 600; margin-top: 6px; }
+  .card.paid .num { color: #1f9d55; }
+  .card.unpaid .num { color: #e0483e; }
+  .card.money .num { color: #e0483e; }
+  .card.money { border-left: 4px solid #e0483e; }
+  .card.paid { border-left: 4px solid #1f9d55; }
+  .card.unpaid { border-left: 4px solid #f59e0b; }
+  .card.blue { border-left: 4px solid #3b82f6; }
+
+  /* tables in panels */
+  .panel { background: #fff; border: 1px solid #e3e5ec; border-radius: 6px; margin-bottom: 24px; overflow: hidden; }
+  .panel h2 { margin: 0; padding: 14px 18px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #e3e5ec; }
+  .panel .empty { padding: 18px; color: #888; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { background: #fafbfd; color: #777; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; font-weight: 600; text-align: left; padding: 10px 18px; border-bottom: 1px solid #e3e5ec; }
+  td { padding: 12px 18px; border-bottom: 1px solid #eef0f5; vertical-align: top; }
+  tbody tr:hover { background: #f7f9fe; }
+  tbody tr:last-child td { border-bottom: none; }
+  .r { text-align: right; }
+  th.r { text-align: right; }
+  a { color: #2b6fd6; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .muted { color: #999; }
+  tfoot td { background: #fafbfd; font-weight: 600; border-top: 1px solid #e3e5ec; }
+  tfoot td.r { color: #e0483e; }
+  dl.facts { display: grid; grid-template-columns: 150px 1fr; gap: 8px 16px; margin: 0; padding: 18px; }
+  dl.facts dt { color: #888; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; padding-top: 2px; }
+  dl.facts dd { margin: 0; }
+
+  /* status labels */
+  .status { font-size: 11px; font-weight: 600; letter-spacing: .4px; }
+  .status.paid, .status.invoiced { color: #1f9d55; }
+  .status.unpaid { color: #e0483e; }
+  .status.open { color: #3b82f6; }
+
+  tr:target { background: #fff6cc !important; box-shadow: inset 3px 0 0 #f59e0b; }
+  html { scroll-behavior: smooth; }
+
+  @media (max-width: 800px) { .sidebar { display: none; } .main { margin-left: 0; } .summary { flex-direction: column; } }
+  @media print {
+    .sidebar, .topbar, .noprint { display: none !important; }
+    .main { margin-left: 0; }
+    body { background: #fff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<nav class="sidebar">
+  <div class="brand"><span>&#10003;</span>Paid Check</div>
+  <ul class="menu">
+    <li><a class="" href="report.html">Invoices <span class="count">10</span></a></li>
+    <li><a class="sub" href="report.html#paid-section">Paid <span class="count">8</span></a></li>
+    <li><a class="sub" href="report.html#unpaid-section">Unpaid <span class="count">2</span></a></li>
+    <li><a class=" active" href="payments.html">Payments received <span class="count">8</span></a></li>
+  </ul>
+</nav>
+<div class="main">
+  <div class="topbar">
+    <div class="search">Payments received</div>
+    <div class="org">8 payments</div>
+  </div>
+  <div class="content">
+
+    <h1>Payments Received</h1>
+    <p class="hint">Click an invoice number to open it. Payments are recorded from the invoice page.</p>
+    <div class="summary">
+      <div class="card blue"><div class="label">Payments</div><div class="num">8</div></div>
+      <div class="card paid"><div class="label">Total received</div><div class="num">9215.50</div></div>
+    </div>
+    <div class="panel" id="payments-section">
+      <h2>Payments received</h2>
+      <table>
+        <thead><tr><th>Date</th><th>Invoice#</th><th>Customer</th><th class="r">Amount</th></tr></thead>
+        <tbody>
+<tr id="pay-1"><td>2026-11-04</td><td><a href="report.html#inv-INV-1001">INV-1001</a></td><td>Bakkerij Jansen</td><td class="r">450.00</td></tr>
+<tr id="pay-2"><td>2026-11-06</td><td><a href="report.html#inv-INV-1002">INV-1002</a></td><td>Studio Noord</td><td class="r">1250.00</td></tr>
+<tr id="pay-3"><td>2026-11-09</td><td><a href="report.html#inv-INV-1003">INV-1003</a></td><td>De Groene Tuin</td><td class="r">320.50</td></tr>
+<tr id="pay-4"><td>2026-11-11</td><td><a href="report.html#inv-INV-1004">INV-1004</a></td><td>Hendriks Transport</td><td class="r">2100.00</td></tr>
+<tr id="pay-5"><td>2026-11-12</td><td><a href="report.html#inv-INV-1005">INV-1005</a></td><td>Cafe Central</td><td class="r">180.00</td></tr>
+<tr id="pay-6"><td>2026-11-14</td><td><a href="report.html#inv-INV-1006">INV-1006</a></td><td>Molenaar Advies</td><td class="r">975.00</td></tr>
+<tr id="pay-7"><td>2026-11-17</td><td><a href="report.html#inv-INV-1008">INV-1008</a></td><td>Fietsen Plus</td><td class="r">640.00</td></tr>
+<tr id="pay-8"><td>2026-11-20</td><td><a href="report.html#inv-INV-1009">INV-1009</a></td><td>Zeezicht Hotel</td><td class="r">3300.00</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Total received</td><td class="r" style="color:#1f9d55">9215.50</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

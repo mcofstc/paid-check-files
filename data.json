@@ -1,0 +1,247 @@
+{
+  "customers": [
+    {
+      "id": "c1",
+      "name": "Bakkerij Jansen",
+      "email": ""
+    },
+    {
+      "id": "c2",
+      "name": "Studio Noord",
+      "email": ""
+    },
+    {
+      "id": "c3",
+      "name": "De Groene Tuin",
+      "email": ""
+    },
+    {
+      "id": "c4",
+      "name": "Hendriks Transport",
+      "email": ""
+    },
+    {
+      "id": "c5",
+      "name": "Cafe Central",
+      "email": ""
+    },
+    {
+      "id": "c6",
+      "name": "Molenaar Advies",
+      "email": ""
+    },
+    {
+      "id": "c7",
+      "name": "Acme BV",
+      "email": ""
+    },
+    {
+      "id": "c8",
+      "name": "Fietsen Plus",
+      "email": ""
+    },
+    {
+      "id": "c9",
+      "name": "Zeezicht Hotel",
+      "email": ""
+    },
+    {
+      "id": "c10",
+      "name": "Kapsalon Mila",
+      "email": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "name": "Consulting",
+      "rate": 185.5,
+      "unit": "hour",
+      "description": "Consulting"
+    },
+    {
+      "id": "i2",
+      "name": "Annual Financial Reporting Preparation",
+      "rate": 2650,
+      "unit": "pcs",
+      "description": "Preparation of the Annual Financial Reports"
+    }
+  ],
+  "salesOrders": [
+    {
+      "number": "SO-0001",
+      "customerId": "c1",
+      "date": "2026-12-06",
+      "lines": [
+        {
+          "itemId": "i1",
+          "name": "Consulting",
+          "unit": "hour",
+          "qty": 3,
+          "rate": 185.5,
+          "amount": 556.5
+        }
+      ],
+      "amount": 556.5,
+      "status": "invoiced",
+      "invoice": "INV-1011"
+    }
+  ],
+  "invoices": [
+    {
+      "number": "INV-1001",
+      "customerId": "c1",
+      "date": "2026-11-02",
+      "amount": 450,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1002",
+      "customerId": "c2",
+      "date": "2026-11-03",
+      "amount": 1250,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1003",
+      "customerId": "c3",
+      "date": "2026-11-05",
+      "amount": 320.5,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1004",
+      "customerId": "c4",
+      "date": "2026-11-06",
+      "amount": 2100,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1005",
+      "customerId": "c5",
+      "date": "2026-11-09",
+      "amount": 180,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1006",
+      "customerId": "c6",
+      "date": "2026-11-10",
+      "amount": 975,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1007",
+      "customerId": "c7",
+      "date": "2026-11-12",
+      "amount": 1200,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1008",
+      "customerId": "c8",
+      "date": "2026-11-13",
+      "amount": 640,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1009",
+      "customerId": "c9",
+      "date": "2026-11-16",
+      "amount": 3300,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1010",
+      "customerId": "c10",
+      "date": "2026-11-18",
+      "amount": 95,
+      "lines": [],
+      "salesOrder": null
+    },
+    {
+      "number": "INV-1011",
+      "customerId": "c1",
+      "date": "2026-12-06",
+      "amount": 556.5,
+      "lines": [
+        {
+          "itemId": "i1",
+          "name": "Consulting",
+          "unit": "hour",
+          "qty": 3,
+          "rate": 185.5,
+          "amount": 556.5
+        }
+      ],
+      "salesOrder": "SO-0001"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-1",
+      "date": "2026-11-04",
+      "invoice": "INV-1001",
+      "customerId": "c1",
+      "amount": 450
+    },
+    {
+      "id": "pay-2",
+      "date": "2026-11-06",
+      "invoice": "INV-1002",
+      "customerId": "c2",
+      "amount": 1250
+    },
+    {
+      "id": "pay-3",
+      "date": "2026-11-09",
+      "invoice": "INV-1003",
+      "customerId": "c3",
+      "amount": 320.5
+    },
+    {
+      "id": "pay-4",
+      "date": "2026-11-11",
+      "invoice": "INV-1004",
+      "customerId": "c4",
+      "amount": 2100
+    },
+    {
+      "id": "pay-5",
+      "date": "2026-11-12",
+      "invoice": "INV-1005",
+      "customerId": "c5",
+      "amount": 180
+    },
+    {
+      "id": "pay-6",
+      "date": "2026-11-14",
+      "invoice": "INV-1006",
+      "customerId": "c6",
+      "amount": 975
+    },
+    {
+      "id": "pay-7",
+      "date": "2026-11-17",
+      "invoice": "INV-1008",
+      "customerId": "c8",
+      "amount": 640
+    },
+    {
+      "id": "pay-8",
+      "date": "2026-11-20",
+      "invoice": "INV-1009",
+      "customerId": "c9",
+      "amount": 3300
+    }
+  ]
+}
